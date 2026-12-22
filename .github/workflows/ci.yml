@@ -19,3 +19,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+        env:
+          # Placeholders so the build can start. Real values live only in Vercel.
+          NEON_AUTH_BASE_URL: https://auth.example.com
+          NEON_AUTH_COOKIE_SECRET: ci-placeholder-not-a-real-secret-value
