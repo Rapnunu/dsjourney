@@ -1,16 +1,14 @@
 <div align="center">
 
-<img src="docs/logo.png" width="84" alt="DSJourney logo" />
+<img src="docs/logo.png" width="72" height="72" alt="DSJourney logo" />
 
 # DSJourney
 
 **Know what to study next, and how close you are to internship-ready.**
 
-A Data Science prep tracker that keeps your roadmap, study log and portfolio in one place.
+A study tracker for phone and computer, made for people preparing for a Data Science internship.
 
 [Open DSJourney](https://dsjourney.vercel.app) · [Contributing](CONTRIBUTING.md)
-
-[![CI](https://github.com/Rapnunu/dsjourney/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rapnunu/dsjourney/actions/workflows/ci.yml)
 
 <br />
 
@@ -22,18 +20,18 @@ A Data Science prep tracker that keeps your roadmap, study log and portfolio in 
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="docs/screenshots/phone-dashboard.png" alt="Dashboard on a phone" /><br /><sub><b>Everything at a glance</b></sub></td>
-    <td align="center" width="25%"><img src="docs/screenshots/phone-roadmap.png" alt="Roadmap on a phone" /><br /><sub><b>34 topics to master</b></sub></td>
-    <td align="center" width="25%"><img src="docs/screenshots/phone-study-sessions.png" alt="Logging a study session on a phone" /><br /><sub><b>Log a session</b></sub></td>
-    <td align="center" width="25%"><img src="docs/screenshots/phone-readiness.png" alt="Internship readiness score on a phone" /><br /><sub><b>See your readiness</b></sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-dashboard.png" alt="Dashboard on a phone" /><br /><sub><b>Your progress at a glance</b></sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-study-sessions.png" alt="Logging a study session" /><br /><sub><b>Log a session in seconds</b></sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-roadmap.png" alt="Roadmap topics with mastery levels" /><br /><sub><b>34 topics to master</b></sub></td>
+    <td align="center" width="25%"><img src="docs/screenshots/phone-readiness.png" alt="Internship readiness score" /><br /><sub><b>How ready you are</b></sub></td>
   </tr>
 </table>
 
-<sub>Screenshots use made-up data. No real account is shown.</sub>
+<sub>Screenshots use made-up data. None of it is real.</sub>
 
 ## Why DSJourney
 
-Internship prep tends to scatter across spreadsheets, notes and half-finished study logs, which makes it hard to tell what to study next. DSJourney connects the pieces: update a topic or log a session once, and your progress, readiness and next step all follow from it.
+Most study trackers tell you what you already finished. DSJourney tells you what to do next. It takes your progress on 34 topics, the hours you log and the projects you build, and turns them into one readiness score, your biggest skill gaps, and the next topic to study.
 
 ## Features
 
@@ -50,12 +48,8 @@ Internship prep tends to scatter across spreadsheets, notes and half-finished st
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/desktop-roadmap.png" alt="Roadmap with mastery levels for each topic" /></td>
-    <td width="50%"><img src="docs/screenshots/desktop-readiness.png" alt="Readiness score, category breakdown and skill gaps" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/desktop-study-sessions.png" alt="Study session form and history" /></td>
-    <td width="50%"><img src="docs/screenshots/desktop-portfolio.png" alt="Portfolio projects and recruiter view" /></td>
+    <td width="50%"><img src="docs/screenshots/desktop-roadmap.png" alt="Roadmap on a computer" /></td>
+    <td width="50%"><img src="docs/screenshots/desktop-portfolio.png" alt="Portfolio on a computer" /></td>
   </tr>
 </table>
 
@@ -80,17 +74,6 @@ readiness      = average of the five categories and projects
 - **Sign-in:** Neon Auth, with email and password or Google.
 - **Hosting:** Vercel.
 
-```mermaid
-flowchart LR
-  R[Roadmap] --> D[Dashboard and Today]
-  S[Study sessions] --> D
-  S --> A[Analytics]
-  R --> A
-  R --> I[Readiness]
-  P[Portfolio] --> I
-  P --> D
-```
-
 ```
 src/
   app/          Pages and API routes
@@ -110,26 +93,17 @@ git clone https://github.com/Rapnunu/dsjourney.git
 cd dsjourney
 npm install
 cp .env.example .env.local    # then fill in your Neon values
+npx drizzle-kit push          # creates the tables; needs DATABASE_URL in your shell
 npm run dev                   # http://localhost:3000
 ```
 
-| Variable | Required | Purpose |
-|---|:---:|---|
-| `DATABASE_URL` | Yes | Neon PostgreSQL connection string |
-| `NEON_AUTH_BASE_URL` | Yes | Neon Auth URL |
-| `NEON_AUTH_COOKIE_SECRET` | Yes | Signs the session cookie |
-| `NEXT_PUBLIC_SITE_URL` | No | Public address, used for links and search engines |
-| `NEXT_PUBLIC_SUPPORT_EMAIL` | No | Shown on the contact and legal pages |
+Configuration comes from environment variables; see [.env.example](.env.example) for the names. No secret is stored in this repository.
 
-Create the tables with `npx drizzle-kit push`, with `DATABASE_URL` set in your shell. No secret is stored in this repository.
+## Checks on every pull request
 
-```bash
-npm run lint
-npm run typecheck
-npm run build
-```
-
-The same three checks run on every pull request and every push to `main`.
+- Lint (`npm run lint`)
+- Type check (`npm run typecheck`)
+- Production build (`npm run build`)
 
 ## Author
 
