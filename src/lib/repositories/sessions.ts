@@ -1,6 +1,7 @@
 import "server-only";
 
 import { and, desc, eq, sql } from "drizzle-orm";
+import { NotFoundError } from "@/lib/api/not-found-error";
 import { getDb } from "@/lib/db/client";
 import { studySessions, type StudySessionRow } from "@/lib/db/schema";
 import type { StudySession } from "@/features/sessions/types";
@@ -96,7 +97,7 @@ export async function updateSession(
     .returning();
 
   if (!row) {
-    throw new Error("Study session not found.");
+    throw new NotFoundError("Study session not found.");
   }
 
   return fromRow(row);
@@ -109,7 +110,7 @@ export async function deleteSession(userId: string, id: string): Promise<void> {
     .returning({ id: studySessions.id });
 
   if (!row) {
-    throw new Error("Study session not found.");
+    throw new NotFoundError("Study session not found.");
   }
 }
 
