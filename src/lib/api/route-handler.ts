@@ -1,9 +1,9 @@
 import "server-only";
 
 import { NextResponse } from "next/server";
+import { NotFoundError } from "@/lib/api/not-found-error";
 import { InvalidJsonBodyError } from "@/lib/api/parse-json";
 import { UnauthorizedError } from "@/lib/auth/require-user";
-import { getActionErrorMessage } from "@/lib/server/action-error";
 
 export function jsonData<T>(data: T, status = 200): NextResponse {
   return NextResponse.json({ data }, { status });
@@ -28,6 +28,22 @@ export function validationErrorResponse(result: {
   return jsonError(result.error, result.status ?? 400);
 }
 
+/** Logs a failure without the query or its parameters, which can hold user data. */
+function logRouteError(error: unknown, fallback: string): void {
+  const cause = error instanceof Error ? (error.cause ?? error) : error;
+  const name = cause instanceof Error ? cause.name : typeof cause;
+  const code =
+    typeof cause === "object" && cause !== null && "code" in cause
+      ? String(cause.code)
+      : "none";
+
+  console.error(`[api] ${fallback} (${name}, code: ${code})`);
+}
+
+/**
+ * Maps known errors to safe responses. Anything unexpected returns only the
+ * fallback text, so database details never reach the browser.
+ */
 export function handleRouteError(
   error: unknown,
   fallback: string,
@@ -37,14 +53,13 @@ export function handleRouteError(
   }
 
   if (error instanceof UnauthorizedError) {
-    return jsonError(error.message, 401);
+    return jsonError("Authentication required.", 401);
   }
 
-  const message = getActionErrorMessage(error, fallback);
-
-  if (message.toLowerCase().includes("not found")) {
-    return jsonError(message, 404);
+  if (error instanceof NotFoundError) {
+    return jsonError(error.message, 404);
   }
 
-  return jsonError(message, 500);
+  logRouteError(error, fallback);
+  return jsonError(fallback, 500);
 }

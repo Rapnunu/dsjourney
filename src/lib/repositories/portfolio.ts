@@ -1,6 +1,7 @@
 import "server-only";
 
 import { and, desc, eq, sql } from "drizzle-orm";
+import { NotFoundError } from "@/lib/api/not-found-error";
 import { getDb } from "@/lib/db/client";
 import { portfolioProjects, type PortfolioProjectRow } from "@/lib/db/schema";
 import type { Project, ProjectStatus } from "@/features/portfolio/data/projects";
@@ -96,7 +97,7 @@ export async function updatePortfolioProject(
     .returning();
 
   if (!row) {
-    throw new Error("Portfolio project not found.");
+    throw new NotFoundError("Portfolio project not found.");
   }
 
   return fromRow(row);
@@ -112,7 +113,7 @@ export async function deletePortfolioProject(
     .returning({ id: portfolioProjects.id });
 
   if (!row) {
-    throw new Error("Portfolio project not found.");
+    throw new NotFoundError("Portfolio project not found.");
   }
 }
 
